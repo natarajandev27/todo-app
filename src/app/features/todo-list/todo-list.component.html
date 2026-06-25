@@ -1,0 +1,20 @@
+<div class="todo-container">
+  <h1>Todo App</h1>
+
+  <div class="todo-form">
+    <input type="text" #todoInput placeholder="Add new todo..." />
+    <button (click)="addTodo(todoInput.value); todoInput.value=''">Add</button>
+  </div>
+
+  @for (todo of todoList; track todo.id) {
+    <div class="todo">
+      <input
+        type="checkbox"
+        [checked]="todo.completed"
+        (change)="toggleTodo(todo.id)"
+      />
+      <span>{{ todo.title }}</span>
+      <button (click)="deleteTodo(todo.id)">Delete</button>
+    </div>
+  }
+</div>
